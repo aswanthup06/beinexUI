@@ -17,12 +17,12 @@ export default function TaskHeader({
   task,
 }: TaskHeaderProps) {
   return (
-    <div className="mb-5 flex items-start justify-between gap-4">
-      <div>
-        <div className="mb-1 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-(--text-muted)">
+    <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="min-w-0">
+        <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-(--text-muted)">
           <Link
             href="/"
-            className="transition-colors hover:text-(--text-primary)"
+            className="truncate transition-colors hover:text-(--text-primary)"
           >
             {task.project}
           </Link>
@@ -41,7 +41,11 @@ export default function TaskHeader({
         </h1>
       </div>
 
-      <Button variant="primary" type="button">
+      <Button
+        variant="primary"
+        type="button"
+        className="w-full shrink-0 sm:w-auto"
+      >
         <MoreHorizontal size={16} />
         More actions
       </Button>

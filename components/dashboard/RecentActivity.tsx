@@ -1,6 +1,10 @@
-import { activities } from "../../app/data/dashboard";
+"use client";
+
+import { useDashboard } from "../../app/context/DashboardContext";
 
 export default function RecentActivity() {
+  const { activities } = useDashboard();
+
   return (
     <section className="min-w-0 overflow-hidden rounded-(--radius-lg) border border-(--border) bg-(--surface)">
       <div className="border-b border-(--border) px-4 py-3">
@@ -12,7 +16,7 @@ export default function RecentActivity() {
       <div className="px-4">
         {activities.map((activity) => (
           <div
-            key={`${activity.title}-${activity.time}`}
+            key={activity.id}
             className="border-b border-(--border) py-3"
           >
             <p className="text-sm font-semibold text-(--text-primary)">

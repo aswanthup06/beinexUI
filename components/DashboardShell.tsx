@@ -4,6 +4,8 @@ import { useState } from "react";
 import Navbar from "./Navbar";
 import Sidebar from "./Sidebar";
 
+import { DashboardProvider } from "../app/context/DashboardContext";
+
 export default function DashboardShell({
   children,
 }: {
@@ -12,10 +14,12 @@ export default function DashboardShell({
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <>
+    <DashboardProvider>
       <Navbar
         sidebarOpen={sidebarOpen}
-        onMenuClick={() => setSidebarOpen((prev) => !prev)}
+        onMenuClick={() =>
+          setSidebarOpen((prev) => !prev)
+        }
       />
 
       <div className="flex">
@@ -28,6 +32,6 @@ export default function DashboardShell({
           {children}
         </main>
       </div>
-    </>
+    </DashboardProvider>
   );
 }

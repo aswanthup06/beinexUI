@@ -5,6 +5,8 @@ import { useState } from "react";
 import Button from "../../../../components/design-system/Button";
 import Card from "../../../../components/design-system/Card";
 
+import { useDashboard } from "../../../context/DashboardContext";
+
 interface Task {
   status: string;
   assignee: string;
@@ -17,6 +19,7 @@ interface Task {
 
 interface TaskPropertiesProps {
   task: Task;
+  taskId?: string;
 }
 
 const properties = [
@@ -50,15 +53,30 @@ const properties = [
   },
 ] as const;
 
-export default function TaskProperties({ task }: TaskPropertiesProps) {
-  const [status, setStatus] = useState(task.status);
+export default function TaskProperties({
+  task,
+  taskId,
+}: TaskPropertiesProps) {
+  const { getTask, completeTask } = useDashboard();
+
+  const dashboardTask = taskId
+    ? getTask(taskId)
+    : undefined;
+
+  const status =
+    dashboardTask?.status ?? task.status;
+
   const [loading, setLoading] = useState(false);
 
   const handleComplete = () => {
+    if (!taskId || status === "Completed") {
+      return;
+    }
+
     setLoading(true);
 
     setTimeout(() => {
-      setStatus("Completed");
+      completeTask(taskId);
       setLoading(false);
     }, 800);
   };
@@ -82,12 +100,15 @@ export default function TaskProperties({ task }: TaskPropertiesProps) {
 
               <p
                 className={`mt-1 text-sm font-bold ${
-                  property.key === "status" && status === "Completed"
+                  property.key === "status" &&
+                  status === "Completed"
                     ? "text-(--success)"
                     : "text-(--text-primary)"
                 }`}
               >
-                {property.key === "status" ? status : task[property.key]}
+                {property.key === "status"
+                  ? status
+                  : task[property.key]}
               </p>
             </div>
           ))}
@@ -96,12 +117,19 @@ export default function TaskProperties({ task }: TaskPropertiesProps) {
         <Button
           type="button"
           className="mt-5 w-full hover:bg-[--primary-hover]"
-          disabled={loading || status === "Completed"}
+          disabled={
+            loading ||
+            status === "Completed" ||
+            !taskId
+          }
           onClick={handleComplete}
         >
           {loading ? (
             <>
-              <Loader2 size={15} className="animate-spin" />
+              <Loader2
+                size={15}
+                className="animate-spin"
+              />
               Completing...
             </>
           ) : status === "Completed" ? (
