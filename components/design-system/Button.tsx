@@ -21,7 +21,7 @@ export default function Button({
       bg-(--primary-900)
       text-white
       shadow-sm
-      hover:bg-(--primary-800)
+      hover:bg-(--primary-hover)
       hover:shadow
       active:bg-(--primary-900)
     `,

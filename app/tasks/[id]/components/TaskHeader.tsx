@@ -41,7 +41,7 @@ export default function TaskHeader({
         </h1>
       </div>
 
-      <Button variant="secondary" type="button">
+      <Button variant="primary" type="button">
         <MoreHorizontal size={16} />
         More actions
       </Button>

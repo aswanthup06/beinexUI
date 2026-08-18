@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { satoshi } from "./fonts";
-import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar";
+import DashboardShell from "../components/DashboardShell";
 
 export const metadata: Metadata = {
   title: "L2 Dashboard",
@@ -15,17 +14,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={satoshi.variable}>
+    <html
+      lang="en"
+      className={satoshi.variable}
+      data-scroll-behavior="smooth"
+    >
       <body>
-        <Navbar />
-
-        <div className="flex">
-          <Sidebar />
-
-          <main className="h-screen flex-1 pt-(--navbar-height) lg:pl-(--sidebar-width) overflow-hidden">
-            {children}
-          </main>
-        </div>
+        <DashboardShell>{children}</DashboardShell>
       </body>
     </html>
   );

@@ -1,43 +1,9 @@
-import {
-  AlertTriangle,
-  ArrowUpRight,
-  CheckCircle2,
-  Users,
-} from "lucide-react";
-
 import DashboardHeader from "../components/dashboard/DashboardHeader";
 import StatCard from "../components/dashboard/StatCard";
 import ProjectHealth from "../components/dashboard/ProjectHealth";
 import RecentActivity from "../components/dashboard/RecentActivity";
 
-const stats = [
-  {
-    label: "Active projects",
-    value: "8",
-    description: "2 more than last month",
-    trend: "+2",
-    icon: ArrowUpRight,
-  },
-  {
-    label: "Tasks completed",
-    value: "64%",
-    description: "Across all active projects",
-    trend: "+8%",
-    icon: CheckCircle2,
-  },
-  {
-    label: "At-risk work",
-    value: "5",
-    description: "Requires attention",
-    icon: AlertTriangle,
-  },
-  {
-    label: "Team capacity",
-    value: "82%",
-    description: "Current team utilization",
-    icon: Users,
-  },
-];
+import { stats } from "./data/dashboard";
 
 export default function Home() {
   return (

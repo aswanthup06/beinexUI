@@ -50,9 +50,7 @@ const properties = [
   },
 ] as const;
 
-export default function TaskProperties({
-  task,
-}: TaskPropertiesProps) {
+export default function TaskProperties({ task }: TaskPropertiesProps) {
   const [status, setStatus] = useState(task.status);
   const [loading, setLoading] = useState(false);
 
@@ -82,10 +80,14 @@ export default function TaskProperties({
                 {property.label}
               </p>
 
-              <p className="mt-1 text-sm font-semibold text-(--text-primary)">
-                {property.key === "status"
-                  ? status
-                  : task[property.key]}
+              <p
+                className={`mt-1 text-sm font-bold ${
+                  property.key === "status" && status === "Completed"
+                    ? "text-(--success)"
+                    : "text-(--text-primary)"
+                }`}
+              >
+                {property.key === "status" ? status : task[property.key]}
               </p>
             </div>
           ))}
@@ -93,16 +95,13 @@ export default function TaskProperties({
 
         <Button
           type="button"
-          className="mt-5 w-full"
+          className="mt-5 w-full hover:bg-[--primary-hover]"
           disabled={loading || status === "Completed"}
           onClick={handleComplete}
         >
           {loading ? (
             <>
-              <Loader2
-                size={15}
-                className="animate-spin"
-              />
+              <Loader2 size={15} className="animate-spin" />
               Completing...
             </>
           ) : status === "Completed" ? (

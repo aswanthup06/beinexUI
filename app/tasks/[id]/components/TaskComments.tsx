@@ -7,7 +7,7 @@ export default function TaskComments() {
 
       {/* Existing comment */}
       <div className="mt-2 border border-(--border) bg-(--surface-soft) p-3">
-        <p className="text-[10px] font-semibold text-(--text-primary)">
+        <p className="text-sm font-semibold text-(--text-primary)">
           Team member - 35 minutes ago
         </p>
 
@@ -17,26 +17,38 @@ export default function TaskComments() {
       </div>
 
       {/* New comment */}
-      <textarea
-        placeholder="Write a comment..."
-        rows={2}
-        className="
-          mt-2
-          w-full
-          resize-none
-          border
-          border-(--border)
-          bg-(--surface)
-          px-3
-          py-2
-          text-xs
-          text-(--text-primary)
-          outline-none
-          transition-colors
-          placeholder:text-(--text-disabled)
-          focus:border-(--primary-700)
-        "
-      />
+<textarea
+  placeholder="Write a comment..."
+  rows={3}
+  className="
+    mt-2
+    h-24
+    w-full
+    resize-none
+    rounded-sm
+    border-2
+    border-(--border)
+    bg-(--surface)
+    px-3
+    py-2
+    text-sm
+    font-medium
+    leading-5
+    text-(--text-primary)
+    outline-none
+    ring-0
+    transition-all
+    duration-150
+    placeholder:text-(--text-disabled)
+    hover:border-(--secondary-900)/40
+    focus:border-(--secondary-900)
+    focus:ring-0
+    focus:outline-none
+    focus-visible:outline-none
+    focus-visible:ring-0
+  "
+/>
+
     </section>
   );
 }
